@@ -1,0 +1,9 @@
+{
+  "name": "testproject",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A tiny order helper, used to exercise AutoFix.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
