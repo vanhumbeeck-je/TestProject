@@ -15,3 +15,7 @@ test('totals only the given customer', () => {
 test('finds the most recent order', () => {
   assert.equal(latestOrder(ORDERS), 'b2');
 });
+
+test('returns null when there are no orders', () => {
+  assert.equal(latestOrder([]), null);
+});

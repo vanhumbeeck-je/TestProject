@@ -7,6 +7,9 @@ export function totalForCustomer(orders, customerId) {
 }
 
 export function latestOrder(orders) {
+  if (orders.length === 0) {
+    return null;
+  }
   const sorted = [...orders].sort((a, b) => b.placedAt - a.placedAt);
   return sorted[0].id;
 }
