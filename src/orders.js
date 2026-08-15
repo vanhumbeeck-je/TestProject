@@ -10,6 +10,8 @@ export function latestOrder(orders) {
   if (orders.length === 0) {
     return null;
   }
-  const sorted = [...orders].sort((a, b) => b.placedAt - a.placedAt);
+  const sorted = [...orders].sort(
+    (a, b) => new Date(b.placedAt).getTime() - new Date(a.placedAt).getTime()
+  );
   return sorted[0].id;
 }

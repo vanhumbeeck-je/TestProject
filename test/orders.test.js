@@ -19,3 +19,11 @@ test('finds the most recent order', () => {
 test('returns null when there are no orders', () => {
   assert.equal(latestOrder([]), null);
 });
+
+test('finds the most recent order when placedAt is an ISO date string', () => {
+  const isoOrders = [
+    { id: 'a', placedAt: '2026-01-01T00:00:00Z' },
+    { id: 'b', placedAt: '2026-06-01T00:00:00Z' },
+  ];
+  assert.equal(latestOrder(isoOrders), 'b');
+});
