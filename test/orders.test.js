@@ -12,6 +12,14 @@ test('totals only the given customer', () => {
   assert.equal(totalForCustomer(ORDERS, 7), 25);
 });
 
+test('skips orders missing an amount', () => {
+  const orders = [
+    { id: 'a1', customerId: 'c1', amount: 10 },
+    { id: 'a2', customerId: 'c1' },
+  ];
+  assert.equal(totalForCustomer(orders, 'c1'), 10);
+});
+
 test('finds the most recent order', () => {
   assert.equal(latestOrder(ORDERS), 'b2');
 });
