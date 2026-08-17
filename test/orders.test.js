@@ -12,6 +12,14 @@ test('totals only the given customer', () => {
   assert.equal(totalForCustomer(ORDERS, 7), 25);
 });
 
+test('rounds decimal amounts to the nearest cent', () => {
+  const orders = [
+    { id: 'a1', customerId: 7, amount: 0.1, placedAt: 100 },
+    { id: 'b2', customerId: 7, amount: 0.2, placedAt: 200 },
+  ];
+  assert.equal(totalForCustomer(orders, 7), 0.3);
+});
+
 test('finds the most recent order', () => {
   assert.equal(latestOrder(ORDERS), 'b2');
 });
